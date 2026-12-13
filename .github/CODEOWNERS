@@ -1,4 +1,5 @@
-# Toute modification de la production ou des politiques exige l'équipe sécurité
-/clusters/prod/   @votre-orga/securite @votre-orga/plateforme
-/policies/        @votre-orga/securite
-/apps/            @votre-orga/plateforme
+# Toute modification de la production ou des politiques exige une relecture du propriétaire.
+# Dans une organisation GitHub, on écrit des équipes : @mon-orga/securite, @mon-orga/plateforme.
+/clusters/prod/   @tazphenix207
+/policies/        @tazphenix207
+/apps/            @tazphenix207
