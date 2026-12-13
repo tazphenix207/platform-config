@@ -1,0 +1,4 @@
+# Toute modification de la production ou des politiques exige l'équipe sécurité
+/clusters/prod/   @votre-orga/securite @votre-orga/plateforme
+/policies/        @votre-orga/securite
+/apps/            @votre-orga/plateforme
