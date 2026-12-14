@@ -8,7 +8,7 @@ spec:
   goTemplateOptions: ["missingkey=error"]
   generators:
     - git:
-        repoURL: https://github.com/<votre-compte>/platform-config.git
+        repoURL: https://github.com/tazphenix207/platform-config.git
         revision: main
         directories:
           - path: apps/podinfo/overlays/*
@@ -18,7 +18,7 @@ spec:
     spec:
       project: default
       source:
-        repoURL: https://github.com/<votre-compte>/platform-config.git
+        repoURL: https://github.com/tazphenix207/platform-config.git
         targetRevision: main
         path: '{{.path.path}}'
       destination:
@@ -28,3 +28,5 @@ spec:
         automated:
           prune: true
           selfHeal: true
+        syncOptions:
+          - CreateNamespace=true
