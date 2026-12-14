@@ -16,7 +16,7 @@ spec:
     metadata:
       name: 'podinfo-{{.path.basename}}'
     spec:
-      project: default
+      project: team-podinfo
       source:
         repoURL: https://github.com/tazphenix207/platform-config.git
         targetRevision: main

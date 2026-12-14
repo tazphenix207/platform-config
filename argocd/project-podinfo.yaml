@@ -6,7 +6,7 @@ metadata:
 spec:
   description: "Équipe podinfo : dev et prod uniquement"
   sourceRepos:
-    - https://github.com/<votre-compte>/platform-config.git
+    - https://github.com/tazphenix207/platform-config.git
   destinations:
     - server: https://kubernetes.default.svc
       namespace: dev
