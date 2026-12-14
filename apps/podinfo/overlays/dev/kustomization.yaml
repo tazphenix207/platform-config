@@ -5,4 +5,3 @@ resources:
   - namespace.yaml
   - ../../base
   - presync-job.yaml
-  - presync-job.yaml
