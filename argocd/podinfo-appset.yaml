@@ -1,0 +1,30 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: podinfo
+  namespace: argocd
+spec:
+  goTemplate: true
+  goTemplateOptions: ["missingkey=error"]
+  generators:
+    - git:
+        repoURL: https://github.com/<votre-compte>/platform-config.git
+        revision: main
+        directories:
+          - path: apps/podinfo/overlays/*
+  template:
+    metadata:
+      name: 'podinfo-{{.path.basename}}'
+    spec:
+      project: default
+      source:
+        repoURL: https://github.com/<votre-compte>/platform-config.git
+        targetRevision: main
+        path: '{{.path.path}}'
+      destination:
+        server: https://kubernetes.default.svc
+        namespace: '{{.path.basename}}'
+      syncPolicy:
+        automated:
+          prune: true
+          selfHeal: true
