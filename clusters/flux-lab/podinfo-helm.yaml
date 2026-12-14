@@ -34,4 +34,4 @@ spec:
   values:
     replicaCount: 2
     ui:
-      message: "Livré par Flux et Helm"
+      message: "Mis à jour par Git"
