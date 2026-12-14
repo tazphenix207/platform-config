@@ -4,4 +4,3 @@ namespace: dev
 resources:
   - namespace.yaml
   - ../../base
-  - presync-job.yaml
