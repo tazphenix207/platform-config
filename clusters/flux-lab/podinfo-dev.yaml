@@ -7,6 +7,8 @@ spec:
   interval: 5m
   retryInterval: 1m
   timeout: 3m
+  dependsOn:
+    - name: infrastructure          # les applications attendent que l'infrastructure soit saine
   sourceRef:
     kind: GitRepository
     name: flux-system
