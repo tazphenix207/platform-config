@@ -6,9 +6,10 @@ resources:
   - ../../base
 images:
   - name: ghcr.io/stefanprodan/podinfo
-    newTag: 6.7.0
+    newName: ghcr.io/tazphenix207/podinfo-lab
+    newTag: sha-dbfddac
 patches:
-  - target: { kind: Deployment, name: podinfo }
+  - target: {kind: Deployment, name: podinfo}
     patch: |-
       - op: replace
         path: /spec/replicas
