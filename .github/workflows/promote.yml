@@ -1,0 +1,30 @@
+name: promote-prod
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  promote:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Copier l'image validée en dev vers prod
+        run: |
+          yq -i '.images = (load("apps/podinfo/overlays/dev/kustomization.yaml") | .images)' \
+            apps/podinfo/overlays/prod/kustomization.yaml
+          echo "TAG=$(yq '.images[0].newTag' apps/podinfo/overlays/prod/kustomization.yaml)" >> "$GITHUB_ENV"
+      - name: Ouvrir la pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "promote-bot"
+          git config user.email "promote-bot@users.noreply.github.com"
+          git diff --quiet && { echo "Rien à promouvoir : prod est déjà à jour"; exit 0; }
+          BR="promote-prod-${TAG}"
+          git checkout -b "$BR"
+          git commit -am "prod: promotion de ${TAG}"
+          git push -u origin "$BR"
+          gh pr create --base main --head "$BR" \
+            --title "Promotion en production : ${TAG}" \
+            --body "Version déjà déployée et validée en dev. À relire par l'équipe sécurité."
