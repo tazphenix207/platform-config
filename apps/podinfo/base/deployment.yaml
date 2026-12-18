@@ -4,7 +4,7 @@ metadata:
   name: podinfo
 spec:
   replicas: 1
-  selector:
+  selectr:
     matchLabels:
       app: podinfo
   template:
