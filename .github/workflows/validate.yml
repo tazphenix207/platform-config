@@ -1,0 +1,16 @@
+name: validate
+on: pull_request
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Construire et valider chaque environnement
+        run: |
+          curl -sL https://github.com/yannh/kubeconform/releases/latest/download/kubeconform-linux-amd64.tar.gz | tar xz
+          for env in dev prod; do
+            echo "== $env =="
+            kubectl kustomize apps/podinfo/overlays/$env | ./kubeconform -strict -summary -ignore-missing-schemas
+          done
