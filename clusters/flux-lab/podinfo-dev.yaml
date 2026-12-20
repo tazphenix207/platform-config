@@ -16,3 +16,13 @@ spec:
   path: ./apps/podinfo/overlays/dev
   prune: true
   wait: true
+  patches:
+    - target:
+        kind: Namespace
+        name: dev
+      patch: |-
+        $patch: delete
+        apiVersion: v1
+        kind: Namespace
+        metadata:
+          name: dev
