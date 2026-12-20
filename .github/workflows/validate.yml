@@ -7,10 +7,28 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Construire et valider chaque environnement
+        with:
+          fetch-depth: 0          # gitleaks lit tout l'historique
+      - name: Rendre les manifestes
         run: |
-          curl -sL https://github.com/yannh/kubeconform/releases/latest/download/kubeconform-linux-amd64.tar.gz | tar xz
-          for env in dev prod; do
-            echo "== $env =="
-            kubectl kustomize apps/podinfo/overlays/$env | ./kubeconform -strict -summary -ignore-missing-schemas
-          done
+          for env in dev prod; do kubectl kustomize apps/podinfo/overlays/$env; echo '---'; done > rendered.yaml
+      - name: Schémas Kubernetes (kubeconform)
+        if: always()
+        run: |
+          curl -sL https://github.com/yannh/kubeconform/releases/download/v0.8.0/kubeconform-linux-amd64.tar.gz | tar xz
+          ./kubeconform -strict -summary -ignore-missing-schemas rendered.yaml
+      - name: Politiques Kyverno sur le rendu
+        if: always()
+        run: |
+          docker run --rm -v "$PWD:/w" ghcr.io/kyverno/kyverno-cli:v1.20.0 \
+            apply /w/policies --resource /w/rendered.yaml
+      - name: Analyse de configuration (Trivy)
+        if: always()
+        run: |
+          docker run --rm -v "$PWD:/w" aquasec/trivy:0.77.0 config /w/apps \
+            --severity HIGH,CRITICAL --exit-code 1
+      - name: Détection de secrets (gitleaks)
+        if: always()
+        run: |
+          docker run --rm --user "$(id -u):$(id -g)" -v "$PWD:/repo" ghcr.io/gitleaks/gitleaks:v8.30.1 \
+            detect --source /repo --no-banner --redact
