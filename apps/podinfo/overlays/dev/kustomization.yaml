@@ -7,4 +7,4 @@ resources:
 images:
 - name: ghcr.io/stefanprodan/podinfo
   newName: ghcr.io/tazphenix207/podinfo-lab
-  newTag: sha-c93174f
+  newTag: 0.0.0
