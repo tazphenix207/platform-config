@@ -4,6 +4,7 @@ metadata:
   name: podinfo-dev
   namespace: flux-system
 spec:
+  serviceAccountName: podinfo-deployer
   interval: 5m
   retryInterval: 1m
   timeout: 3m
